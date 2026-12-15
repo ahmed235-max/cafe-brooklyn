@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Café Brooklyn</string>
+    <string name="title_activity_main">Café Brooklyn</string>
+    <string name="package_name">com.cafebrooklyn.loyalty</string>
+    <string name="custom_url_scheme">com.cafebrooklyn.loyalty</string>
+</resources>
