@@ -184,8 +184,8 @@ export default function EmployeeScreen({ supabase }) {
   }), [rows]);
 
   async function confirm(r) {
-    const amount = parseFloat(String(amounts[r.id] || "").replace(",", "."));
-    if (!amount || amount <= 0) return setErr("Entrez le montant en DT");
+    const amount = parseFloat(String(amounts[r.id] || "").replace(",", ".")) / 1000;
+    if (!amount || amount <= 0) return setErr("Entrez le montant en millimes");
     setErr("");
     setBusy(true);
     const { error } = await supabase.rpc("confirm_loyalty_request", {
@@ -379,9 +379,9 @@ export default function EmployeeScreen({ supabase }) {
                 </div>
                 <input
                   type="number"
-                  step="0.001"
+                  step="1"
                   inputMode="decimal"
-                  placeholder="Montant (DT)"
+                  placeholder="Montant en millimes (ex: 3500)"
                   value={amounts[r.id] || ""}
                   onChange={(e) => setAmounts({ ...amounts, [r.id]: e.target.value })}
                   style={{
