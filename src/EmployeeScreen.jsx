@@ -93,9 +93,8 @@ export default function EmployeeScreen({ supabase }) {
   async function loadRequests() {
     const { data: reqs } = await supabase
       .from("loyalty_requests")
-      .select("id, client_id, created_at")
+      .select("id, client_id, created_at, reward_id, rewards(name, points_cost)")
       .eq("status", "pending")
-      .is("reward_id", null)
       .order("created_at", { ascending: true });
     const ids = (reqs || []).map((r) => r.client_id);
     let names = {};
@@ -182,6 +181,15 @@ export default function EmployeeScreen({ supabase }) {
     amount: rows.reduce((s, r) => s + Number(r.total_amount || 0), 0),
     points: rows.reduce((s, r) => s + Number(r.points || 0), 0),
   }), [rows]);
+
+  async function confirmGift(r) {
+    setErr("");
+    setBusy(true);
+    const { error } = await supabase.rpc("confirm_redemption", { req_id: r.id });
+    setBusy(false);
+    if (error) return setErr(error.message);
+    loadAll();
+  }
 
   async function confirm(r) {
     const amount = parseFloat(String(amounts[r.id] || "").replace(",", ".")) / 1000;
@@ -377,6 +385,16 @@ export default function EmployeeScreen({ supabase }) {
                     padding: "4px 12px", fontSize: 13, fontWeight: 700,
                   }}>En attente</span>
                 </div>
+                {r.reward_id ? (
+                  <>
+                    <div style={{ textAlign: "center", fontSize: 22, fontWeight: 800, color: GOLD, marginBottom: 12 }}>
+                      🎁 {r.rewards?.name} ({r.rewards?.points_cost} pts)
+                    </div>
+                    <button disabled={busy} onClick={() => confirmGift(r)} style={goldBtn}>
+                      ✔ Confirmer l'échange
+                    </button>
+                  </>
+                ) : (<>
                 <input
                   type="number"
                   step="1"
@@ -394,6 +412,7 @@ export default function EmployeeScreen({ supabase }) {
                 <button disabled={busy} onClick={() => confirm(r)} style={goldBtn}>
                   ✔ Confirmer
                 </button>
+                </>)}
               </div>
             ))}
           </>
