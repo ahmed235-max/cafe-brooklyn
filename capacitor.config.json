@@ -1,5 +1,8 @@
 {
-  "appId": "com.cafebrooklyn.loyalty",
-  "appName": "Café Brooklyn",
-  "webDir": "dist"
-}
+    "appId": "com.cafebrooklyn.loyalty",
+      "appName": "Café Brooklyn",
+        "webDir": "dist",
+          "android": {
+              "useLegacyBridge": true
+                }
+                }

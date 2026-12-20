@@ -91,11 +91,12 @@ export default function EmployeeScreen({ supabase }) {
   }
 
   async function loadRequests() {
-    const { data: reqs } = await supabase
+    const { data: reqs, error: reqErr } = await supabase
       .from("loyalty_requests")
       .select("id, client_id, created_at, reward_id, rewards(name, points_cost)")
       .eq("status", "pending")
       .order("created_at", { ascending: true });
+    if (reqErr) setErr("Demandes: " + reqErr.message);
     const ids = (reqs || []).map((r) => r.client_id);
     let names = {};
     if (ids.length) {
