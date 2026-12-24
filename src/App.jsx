@@ -8,8 +8,8 @@ import { startGeofence } from "./geofence";
 
 // .env -> VITE_SUPABASE_URL=...   VITE_SUPABASE_ANON_KEY=...
 const supabase = createClient(
-  "https://pyzhppevikvhbtottpbt.supabase.co",
-  "sb_publishable_mI_0ubvooRQgVD42wtXDcQ_gK2Ynyna"
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_ANON_KEY
 );
 
     /* ---------- Textes FR / AR ---------- */
